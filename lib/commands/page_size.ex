@@ -5,16 +5,24 @@ defmodule Commands.PageSize do
   def handle(database_file_path) do
     file = File.open!(database_file_path, [:read, :binary])
 
-    res = IO.binread(file, 0)
-    IO.inspect(res)
-    IO.puts(:stderr, "Logs from your program will appear here!")
+    page_size = get_page_size(file)
+    table_count = get_table_count(file)
 
-    # Skip the first 16 bytes of the header
+    IO.puts("database page size: #{page_size}")
+    IO.puts("number of tables: #{table_count}")
+  end
+
+  defp get_page_size(file) do
     :file.position(file, 16)
     <<page_size::16>> = IO.binread(file, 2)
+
+    page_size
+  end
+
+  defp get_table_count(file) do
     {:ok, 103} = :file.position(file, {:bof, 103})
     <<table_count::unsigned-big-integer-size(16)>> = IO.binread(file, 2)
-    IO.puts("number of tables: #{table_count}")
-    IO.puts("database page size: #{page_size}")
+
+    table_count
   end
 end
