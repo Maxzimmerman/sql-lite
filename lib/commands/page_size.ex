@@ -5,7 +5,8 @@ defmodule Commands.PageSize do
   def handle(database_file_path) do
     file = File.open!(database_file_path, [:read, :binary])
 
-    IO.binread(file, 0)
+    res = IO.binread(file, 0)
+    IO.inspect(res)
     IO.puts(:stderr, "Logs from your program will appear here!")
 
     # Skip the first 16 bytes of the header
