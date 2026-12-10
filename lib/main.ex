@@ -1,6 +1,7 @@
 defmodule CLI do
   @commands %{
-    ".dbinfo" => Commands.PageSize
+    ".dbinfo" => Commands.PageSize,
+    ".tables" => Commands.Tables
   }
 
   def main(args) do
