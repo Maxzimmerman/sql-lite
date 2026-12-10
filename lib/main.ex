@@ -4,6 +4,8 @@ defmodule CLI do
   }
 
   def main(args) do
+    IO.inspect(args)
+
     case args do
       [database_file_path, command] ->
         command(command).handle(database_file_path)
